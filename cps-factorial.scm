@@ -3,7 +3,7 @@
 (load "cps.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Continuatin Passing Style version of factorial
+;; Continuation Passing Style version of factorial
 ;;
 ;; Same algorithm as ./factorial.scm, but in CPS.
 ;;

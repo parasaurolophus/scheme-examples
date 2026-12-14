@@ -4,6 +4,14 @@ Copyright © 2026 Kirk Rader
 
 Scheme coding examples
 
+> ...conditionals, procedure calls, and continuations are the only control
+> operations provided by Scheme. Looping is accomplished by tail-recursive
+> procedure calls, and support for exception handling and “gotos” is provided by
+> continuations.
+>
+> _Representing Control in the Presence of First-Class Continuations_, Dybvig &
+> Hieb, 1990
+
 Note: these examples were created and tested using [CHICKEN] 6,
 meaning that they are basically R<sup>5</sup>RS source code with a
 dash of R<sup>7</sup>RS semantics under the covers. They will need a
@@ -21,19 +29,25 @@ to run these in [Racket] would be to:
 
 ## Data Structures
 
-First In, First Out queue:
+Efficient, dynamic data structures implemented entirely using `cons` cells.
+
+### First In, First Out Queue
 
 - [fifo.scm](./fifo.scm)
 - [fifo-example.scm](./fifo-example.scm)
 - [fifo-test.scm](./fifo-test.scm)
 
-Last In, First Out queue:
+### Last In, First Out Queue
 
 - [lifo.scm](./lifo.scm)
 - [lifo-example.scm](./lifo-example.scm)
 - [lifo-test.scm](./lifo-test.scm)
 
-## Tail Recursion
+## Tail-Call Optimization
+
+Implementation of classic recursive algorithms using tail-calls.
+
+### Tail-Recursive Factorial Function
 
 $$
 \begin{align*}
@@ -49,6 +63,8 @@ $$
 - [factorial.scm](./factorial.scm)
 - [factorial-example.scm](./factorial-example.scm)
 - [factorial-test.scm](./factorial-test.scm)
+
+### Tail-Recursive Fibonacci Function
 
 $$
 \begin{align*}
@@ -68,13 +84,19 @@ $$
 
 ## Concurrency from Continuations
 
-Round-robin, cooperative multitasking using first-class continuations:
+Non-trivial, non-sequential flow-of-control constructs using first-class
+continuations.
+
+### Round-Robin, Cooperative Multitasking Using First-Class Continuations
 
 - [tasks.scm](./tasks.scm)
 - [tasks-example.scm](./tasks-example.scm)
 - [tasks-test.scm](./tasks-test.scm)
 
-Dybvig & Hieb, 1988:
+### Dybvig & Hieb, 1988
+
+For posterity, D&H's classic implemetation of Haynes & Friedman's _engine_
+construct using Scheme's first-class continuations.
 
 - [engines.scm](./engines.scm)
 - [engines-example.scm](./engines-example.scm)
@@ -82,12 +104,27 @@ Dybvig & Hieb, 1988:
 
 ## Continuation Passing Style
 
-A macro allowing any Scheme procedure to be invoked in CPS:
+Over the course of the last half century, Continuation Passing Style has become
+a staple of programming language theorists and compiler designers. But it all
+started with Scheme in the 1970's.
+
+### A Macro Allowing Any Scheme Procedure to be Invoked in CPS
+
+```scheme
+(load "cps.scm")
+
+(cps + 1 2 3 (lambda (sum) sum))
+
+; returns 6
+```
 
 - [cps.scm](./cps.scm)
 - [cps-test.scm](./cps-test.scm)
 
-Tail-recursive factorial, as shown above, re-implemented in CPS:
+### Tail-recursive factorial Re-Implemented in CPS
+
+Same as [above](#tail-recursive-factorial-function) but implemented using
+Continuation Passing Style.
 
 - [cps-factorial.scm](./cps-factorial.scm)
 - [cps-factorial-example.scm](./cps-factorial-example.scm)
