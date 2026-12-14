@@ -119,6 +119,7 @@ started with Scheme in the 1970's.
 ```
 
 - [cps.scm](./cps.scm)
+- [cps-example.scm](./cps-example.scm)
 - [cps-test.scm](./cps-test.scm)
 
 ### Tail-recursive factorial Re-Implemented in CPS
