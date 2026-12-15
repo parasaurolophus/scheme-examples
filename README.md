@@ -4,19 +4,19 @@ Copyright © 2026 Kirk Rader
 
 Scheme coding examples
 
-> ...conditionals, procedure calls, and continuations are the only control
-> operations provided by Scheme. Looping is accomplished by tail-recursive
-> procedure calls, and support for exception handling and “gotos” is provided by
-> continuations.
+> ...conditionals, procedure calls, and continuations are the only
+> control operations provided by Scheme. Looping is accomplished by
+> tail-recursive procedure calls, and support for exception handling
+> and “gotos” is provided by continuations.
 >
-> _Representing Control in the Presence of First-Class Continuations_, Dybvig &
-> Hieb, 1990
+> _Representing Control in the Presence of First-Class Continuations_,
+> Dybvig & Hieb, 1990
 
-Note: these examples were created and tested using [CHICKEN] 6,
-meaning that they are basically R<sup>5</sup>RS source code with a
-dash of R<sup>7</sup>RS semantics under the covers. They will need a
-little tweaking to run in other Scheme dialects. E.g. the easiest way
-to run these in [Racket] would be to:
+**Note:** these examples were created and tested using [CHICKEN 6],
+meaning that they are basically R⁵RS with a dash of R⁷RS semantics
+under the covers. They may need a little tweaking to run in other
+Scheme dialects. E.g. the easiest way to run these in [Racket] would
+be to:
 
 1. Add a `#lang r5rs` line at the top of each file.
 2. Replace the various `import` forms with corresponding `#%require`
@@ -131,5 +131,5 @@ Continuation Passing Style.
 - [cps-factorial-example.scm](./cps-factorial-example.scm)
 - [cps-factorial-test.scm](./cps-factorial-test.scm)
 
-[CHICKEN]: https://wiki.call-cc.org/
+[CHICKEN 6]: https://wiki.call-cc.org/
 [Racket]: https://racket-lang.org/
