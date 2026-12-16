@@ -6,5 +6,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Usage example for cps
 ;;
-(display (cps + 1 2 3 (lambda (sum) sum)))
+(display (cps + 1 2
+              (lambda (x)
+                (cps + x 3
+                     (lambda (sum) sum)))))
 (newline)

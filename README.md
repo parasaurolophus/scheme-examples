@@ -104,32 +104,57 @@ construct using Scheme's first-class continuations.
 
 ## Continuation Passing Style
 
-Over the course of the last half century, Continuation Passing Style has become
-a staple of programming language theorists and compiler designers. But it all
-started with Scheme in the 1970's.
+_Note that the phrase "Continuation Passing Style" (CPS) refers to a
+coding style that is not directly related to Scheme's first-class
+continuations nor is it even specific to Scheme (though Scheme has all
+the features required of any language to make CPS practical). The
+basic principle of continuation passing style is always to pass as a
+parameter the location where execution should continue after a called
+procedure completes rather than relying on the implicit
+return-to-caller behavior of the direct calling style built into most
+programming languages, including Scheme. While CPS has become a staple
+of programming language theorists and compiler designers, it is rarely
+used in real-world programs for good reason, as can be seen from the
+following examples. That said, CPS can be viewed as the ultimate
+apotheosis of the functional programming style where every aspect of a
+program's semantics, including each procedure's "return" value, is
+represented as parameters passed between composed functions._
 
 ### A Macro Allowing Any Scheme Procedure to be Invoked in CPS
 
+For example:
+
 ```scheme
-(load "cps.scm")
-
 (cps + 1 2 3 (lambda (sum) sum))
+```
 
-; returns 6
+expands to:
+
+```scheme
+((lambda (sum) sum) (+ 1 2 3))
 ```
 
 - [cps.scm](./cps.scm)
 - [cps-example.scm](./cps-example.scm)
 - [cps-test.scm](./cps-test.scm)
 
-### Tail-recursive factorial Re-Implemented in CPS
+### Tail-recursive Functions Re-Implemented in CPS
 
-Same as [above](#tail-recursive-factorial-function) but implemented using
+Same as previous [tail-recursive
+factorial](#tail-recursive-factorial-function) but implemented using
 Continuation Passing Style.
 
 - [cps-factorial.scm](./cps-factorial.scm)
 - [cps-factorial-example.scm](./cps-factorial-example.scm)
 - [cps-factorial-test.scm](./cps-factorial-test.scm)
+
+Same as previous [tail-recursive
+fibonacci](#tail-recursive-fibonacci-function) but implemented using
+Continuation Passing Style.
+
+- [cps-fibonacci.scm](./cps-fibonacci.scm)
+- [cps-fibonacci-example.scm](./cps-fibonacci-example.scm)
+- [cps-fibonacci-test.scm](./cps-fibonacci-test.scm)
 
 [CHICKEN 6]: https://wiki.call-cc.org/
 [Racket]: https://racket-lang.org/
