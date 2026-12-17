@@ -27,12 +27,14 @@
 
 (dynamic-wind
   (lambda ()
-    (test-begin "cps-factorial" 1))
+    (test-begin "cps-factorial" 2))
   (lambda ()
-    (cps-factorial-test '(0 1 2 3 4 5 6 7 8 9)
+    (guard (exn (else (test-assert #t)))
+      (cps-factorial 'a (lambda (x) (test-assert #f))))
+    (cps-factorial-test '(-1 0 1 2 3 4 5 6 7 8 9)
                         (lambda (result)
                           (test-equal
                               result
-                            '(1 1 2 6 24 120 720 5040 40320 362880)))))
+                            '(1 1 1 2 6 24 120 720 5040 40320 362880)))))
   (lambda ()
     (test-end)))

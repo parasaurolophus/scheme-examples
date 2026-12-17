@@ -8,8 +8,12 @@
 ;;
 (dynamic-wind
   (lambda ()
-    (test-begin "fibonacci" 10))
+    (test-begin "fibonacci" 12))
   (lambda ()
+    (guard (exn (else (test-assert #t)))
+      (fibonacci 'a)
+      (test-assert #f))
+    (test-eqv (fibonacci -1) 0)
     (let loop ((n 0)
                (expected '(0 1 1 2 3 5 8 13 21 34)))
       (cond ((pair? expected)

@@ -8,8 +8,13 @@
 ;;
 (dynamic-wind
   (lambda ()
-    (test-begin "factorial" 10))
+    (test-begin "factorial" 12))
   (lambda ()
+    (guard (exn
+            (else (test-assert #t)))
+      (factorial 'a)
+      (test-assert #f))
+    (test-eqv (factorial -1) 1)
     (let loop ((n 0)
                (expected '(1 1 2 6 24 120 720 5040 40320 362880)))
       (cond ((pair? expected)
