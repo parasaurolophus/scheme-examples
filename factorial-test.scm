@@ -8,14 +8,11 @@
 ;;
 (dynamic-wind
   (lambda ()
-    (test-begin "factorial" 12))
+    (test-begin "factorial" 3))
   (lambda ()
     (test-error #t (factorial 'a))
-    (test-eqv (factorial -1) 1)
-    (let loop ((n 0)
-               (expected '(1 1 2 6 24 120 720 5040 40320 362880)))
-      (cond ((pair? expected)
-             (test-eqv (factorial n) (car expected))
-             (loop (+ n 1) (cdr expected))))))
+    (test-eqv (factorial (+ 2 (sqrt 2))) 6)
+    (test-equal (map factorial '(-1 0 1 2 3 4 5 6 7 8 9))
+      '(1 1 1 2 6 24 120 720 5040 40320 362880)))
   (lambda ()
     (test-end)))

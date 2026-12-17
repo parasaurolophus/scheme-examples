@@ -4,7 +4,7 @@
 (load "cps-fibonacci.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Unit test for cps-fibonacci
+;; Unit tests for cps-fibonacci
 ;;
 (define (cps-fibonacci-test domain continue)
   (letrec ((example (lambda (d0 r0 cont)

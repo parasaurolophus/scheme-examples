@@ -4,7 +4,7 @@
 (load "cps-factorial.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Unit test for cps-factorial
+;; Unit tests for cps-factorial
 ;;
 (define (cps-factorial-test domain continue)
   (letrec ((example (lambda (d0 r0 cont)
@@ -27,9 +27,16 @@
 
 (dynamic-wind
   (lambda ()
-    (test-begin "cps-factorial" 2))
+    (test-begin "cps-factorial" 3))
   (lambda ()
     (test-error #t (cps-factorial 'a (lambda (x) (test-assert #f))))
+    (cps sqrt 2
+         (lambda (x)
+           (cps + x 2
+                (lambda (y)
+                  (cps-factorial y
+                                 (lambda (z)
+                                   (test-eqv z 6)))))))
     (cps-factorial-test '(-1 0 1 2 3 4 5 6 7 8 9)
                         (lambda (result)
                           (test-equal
