@@ -3,7 +3,7 @@
 (load "tasks.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Usage example for enqueue-task, run-tasks, & task-yield
+;; Usage example for run-tasks
 ;;
 ;; Expected output:
 ;;
@@ -13,16 +13,16 @@
 ;;     4
 ;;     5
 ;;
-(define (task1)
+(define (task1 yield _)
   (display 1)
   (newline)
-  (task-yield)
+  (yield)
   (display 3)
   (newline))
 
-(define (task2)
-  (enqueue-task
-   (lambda ()
+(define (task2 yield enqueue)
+  (enqueue
+   (lambda _
      (display 4)
      (newline)
      5))

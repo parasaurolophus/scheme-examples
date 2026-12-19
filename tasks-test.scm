@@ -12,16 +12,16 @@
                                  index
                                  (+ (vector-ref counts index) 1))))
        (make-test-task (lambda (n)
-                         (lambda ()
+                         (lambda (yield enqueue)
                            (let loop ((count 0))
                              (cond
                               ((< count n)
                                (increment n)
-                               (task-yield)
+                               (yield)
                                (loop (+ count 1)))
                               (else
-                               (enqueue-task
-                                (lambda ()
+                               (enqueue
+                                (lambda _
                                   (increment 4)
                                   (list n count)))
                                n)))))))

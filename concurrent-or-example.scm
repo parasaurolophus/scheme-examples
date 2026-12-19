@@ -12,7 +12,7 @@
            (display " ")
            (display count)
            (newline)
-           (task-yield)
+           ((task-yield))
            (loop (+ count 1)))
           (else
            value))))
@@ -23,10 +23,13 @@
     (display " ")
     (display count)
     (newline)
-    (task-yield)
+    ((task-yield))
     (loop (+ count 1))))
 
-(concurrent-or
- (finite-loop 'a 3 'a)
- (infinite-loop 'b)
- (finite-loop 'c 4 #f))
+(display
+ (concurrent-or
+  (finite-loop 'a 2 #f)
+  (infinite-loop 'b)
+  (finite-loop 'c 4 'c)))
+
+(newline)
