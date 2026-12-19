@@ -5,9 +5,9 @@
 ;;
 ;; fibonacci(n) = fib(n, 0, 1)
 ;;
-;;                         /‾ a0,                       if x < 1
-;; where fib(x, a0, a1) = {   a1,                       if x = 1
-;;                         \_ fib(x - 1, a1, a0 + a1),  otherwise
+;;                         /‾ a₀,                       if x < 1
+;; where fib(x, a₀, a₁) = {   a₁,                       if x < 2
+;;                         \_ fib(x - 1, a₁, a₀ + a₁),  otherwise
 ;;
 (define (fibonacci n)
   (let fib ((x n)
@@ -15,7 +15,7 @@
             (a1 1))
     (cond ((< x 1)
            a0)
-          ((= x 1)
+          ((< x 2)
            a1)
           (else
            (fib (- x 1) a1 (+ a0 a1))))))

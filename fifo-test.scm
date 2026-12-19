@@ -8,14 +8,14 @@
 ;;
 (dynamic-wind
   (lambda ()
-    (test-begin "fifo" 4))
+    (test-begin "fifo-test" 4))
   (lambda ()
     (let ((fifo (make-fifo 0 1 2)))
       (let loop ((empty? (fifo-empty? fifo))
                  (count 0))
         (cond ((not empty?)
-               (test-eqv (fifo-dequeue fifo) count)
+               (test-eqv 'dequeue (fifo-dequeue fifo) count)
                (loop (fifo-empty? fifo) (+ count 1)))))
-      (test-error (fifo-dequeue fifo))))
+      (test-error 'empty-raises-exception #t (fifo-dequeue fifo))))
   (lambda ()
     (test-end)))

@@ -7,6 +7,13 @@
 ;;
 ;; Same algorithm as ./factorial.scm, but in CPS.
 ;;
+;; cps-factorial(n, c) = f(n, 1, c)
+;;
+;;                       /‾ c(a₀),                                           if x₀ < 2
+;; where f(x₀, a₀, c) = {
+;;                       \_ cps-(x₀, 1, λx₁.cps*(x₀, a₀, λa₁.f(x₁, a₁, c))), otherwise
+;;
+;; asuming cps- and cps* are the CPS subtraction and multiplication functions.
 (define (cps-factorial n continue)
   (letrec ((f (lambda (x0 a0 cont)
                 (if (< x0 2)

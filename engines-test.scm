@@ -22,15 +22,16 @@
 
 (dynamic-wind
   (lambda ()
-    (test-begin "engines" 4))
+    (test-begin "engines-test" 4))
   (lambda ()
     (test-eqv
+     'result
      (concurrent-or (finite-loop 0 4 #f)
                     (infinite-loop 1)
                     (finite-loop 2 6 2))
      2)
-    (test-eqv (vector-ref counts 0) 4)
-    (test-eqv (vector-ref counts 1) 7)
-    (test-eqv (vector-ref counts 2) 6))
+    (test-eqv 'counts0 (vector-ref counts 0) 4)
+    (test-eqv 'counts1 (vector-ref counts 1) 7)
+    (test-eqv 'counts2 (vector-ref counts 2) 6))
   (lambda ()
     (test-end)))

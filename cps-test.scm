@@ -7,7 +7,7 @@
 ;; Unit test for cps macro
 (dynamic-wind
   (lambda ()
-    (test-begin "cps" 1))
+    (test-begin "cps-test" 1))
   (lambda ()
     (cps + 1 2 (lambda (sum)
                  (test-eqv sum 3))))
