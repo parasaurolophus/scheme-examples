@@ -6,42 +6,43 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Unit tests for enquue-task, run-tasks, task-yield
 ;;
-
- (let* ((counts (list->vector  '(0 0 0 0 0)))
-        (increment (lambda (index)
-                     (vector-set! counts
-                                  index
-                                  (+ (vector-ref counts index) 1))))
-        (make-test-task (lambda (n)
-                          (lambda ()
-                            (let loop ((count 0))
-                              (cond
-                               ((< count n)
-                                (increment n)
-                                (task-yield)
-                                (loop (+ count 1)))
-                               (else
-                                (enqueue-task
-                                 (lambda ()
-                                   (increment 4)
-                                   (list n count)))
-                                n)))))))
-   (dynamic-wind
-     (lambda ()
-       (test-begin "tasks" 6))
-     (lambda ()
-       (let loop ((tasks '())
-                  (n 3))
-         (if (>= n 0)
-             (loop (cons (make-test-task n) tasks) (- n 1))
-             (test-equal "final result" '(3 3) (apply run-tasks tasks))))
-       (test-eqv "enqueued tasks" 4 (vector-ref counts 4))
-       (let loop ((n 3))
-         (if (>= n 0)
-             (let ((count (vector-ref counts n)))
-               (test-eqv (string-append "count " (number->string count))
+(let* ((counts (list->vector  '(0 0 0 0 0)))
+       (increment (lambda (index)
+                    (vector-set! counts
+                                 index
+                                 (+ (vector-ref counts index) 1))))
+       (make-test-task (lambda (n)
+                         (lambda ()
+                           (let loop ((count 0))
+                             (cond
+                              ((< count n)
+                               (increment n)
+                               (task-yield)
+                               (loop (+ count 1)))
+                              (else
+                               (enqueue-task
+                                (lambda ()
+                                  (increment 4)
+                                  (list n count)))
+                               n)))))))
+  (dynamic-wind
+      (lambda ()
+        (test-begin "tasks-test" 6))
+      (lambda ()
+        (let loop ((tasks '())
+                   (n 3))
+          (if (>= n 0)
+              (loop (cons (make-test-task n) tasks) (- n 1))
+              (test-equal 'result '(3 3) (apply run-tasks tasks))))
+        (test-eqv 'enqueued-tasks-count 4 (vector-ref counts 4))
+        (let loop ((n 3))
+          (if (>= n 0)
+              (let ((count (vector-ref counts n)))
+                (test-eqv
+                 (string->symbol
+                  (string-append "counts" (number->string count)))
                  n
                  count)
-               (loop (- n 1))))))
-     (lambda ()
-       (test-end))))
+                (loop (- n 1))))))
+      (lambda ()
+        (test-end))))

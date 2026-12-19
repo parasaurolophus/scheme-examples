@@ -7,6 +7,11 @@
 ;; (#%require srfi/23)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; (clear-task-queue)
+
+(define clear-task-queue #f)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; (enqueue-task thunk)
 ;;
 ;; Schedule the given thunk to be executed by run-tasks.
@@ -31,7 +36,7 @@
 ;; (task-yield)
 ;;
 ;; When invoked by a running task, transfers control back to the
-;; run-tasks scheduleing loop, which will dequeue and execute the next
+;; run-tasks scheduling loop, which will dequeue and execute the next
 ;; task. As a side-effect, task-yield enqueues a new task that will
 ;; resume the one that called it. I.e. (as the name implies) a task
 ;; calls this procedure to yield execution to the next task while
@@ -64,6 +69,10 @@
                         task))))
        (empty? (lambda ()
                  (null? head))))
+  (set! clear-task-queue
+    (lambda ()
+      (set! head '())
+      (set! tail '())))
   (set! enqueue-task
     (lambda (task)
       (let ((entry (cons task '())))
