@@ -14,6 +14,7 @@
 ;;                       \_ cps-(x₀, 1, λx₁.cps*(x₀, a₀, λa₁.f(x₁, a₁, c))), otherwise
 ;;
 ;; asuming cps- and cps* are the CPS subtraction and multiplication functions.
+;;
 (define (cps-factorial n continue)
   (letrec ((f (lambda (x0 a0 cont)
                 (if (< x0 2)

@@ -27,7 +27,7 @@
                                n)))))))
   (dynamic-wind
       (lambda ()
-        (test-begin "tasks-test" 6))
+        (test-begin "run-tasks-test" 6))
       (lambda ()
         (let loop ((tasks '())
                    (n 3))

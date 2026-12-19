@@ -89,9 +89,9 @@ continuations.
 
 ### Round-Robin, Cooperative Multitasking Using First-Class Continuations
 
-- [tasks.scm](./tasks.scm)
-- [tasks-example.scm](./tasks-example.scm)
-- [tasks-test.scm](./tasks-test.scm)
+- [run-tasks.scm](./run-tasks.scm)
+- [run-tasks-example.scm](./run-tasks-example.scm)
+- [run-tasks-test.scm](./run-tasks-test.scm)
 
 ### Dybvig & Hieb, 1988
 
@@ -118,7 +118,8 @@ used in real-world programs for good reason, as can be seen from the
 following examples. That said, CPS can be viewed as the ultimate
 apotheosis of the functional programming style where every aspect of a
 program's semantics, including each procedure's "return" value, is
-represented as parameters passed between composed functions._
+represented as parameters explicitly passed between composed
+functions._
 
 ### A Macro Allowing Any Scheme Procedure to be Invoked in CPS
 
