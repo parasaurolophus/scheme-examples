@@ -1,7 +1,7 @@
 ;; Copyright (c) 2026 Kirk Rader
 
 (import srfi-64)
-(load "tasks.scm")
+(load "run-tasks.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Unit tests for enquue-task, run-tasks, task-yield

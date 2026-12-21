@@ -41,3 +41,9 @@
         (set-cdr! tail entry)
         (set-car! fifo entry))
     (set-cdr! fifo entry)))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Return the number of elements in the given fifo queue.
+;;
+(define (fifo-length fifo)
+  (length (car fifo)))

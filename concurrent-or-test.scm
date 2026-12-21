@@ -4,7 +4,7 @@
 (load "concurrent-or.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Unit tests for concurrent-or (and, therefore, first-true)
+;; Unit tests for concurrent-or
 
 (define counts #(0 0 0))
 
@@ -18,23 +18,34 @@
 
 (dynamic-wind
     (lambda ()
-      (test-begin "concurrent-or-test" 6))
+      (test-begin "concurrent-or-test" 8))
     (lambda ()
       (test-eqv
+       'all-false-test
+       #f
+       (concurrent-or #f #f))
+      (test-eqv
+       'no-expressions-test
+       #f
+       (concurrent-or))
+      (test-eqv
        'enqueue-task-test
-       (concurrent-or (begin ((enqueue-task (lambda _ 'a))) #f))
-       'a)
-      (concurrent-or #f
-                     (begin (test-assert 'lazy-evaluation-success #t) #t)
-                     (test-assert 'lazy-evaluation-fail #f))
+       'a
+       (concurrent-or (begin ((enqueue-task) (lambda _ 'a)) #f)))
+      (test-eqv
+       'lazy-evaluation-test
+       'a
+       (concurrent-or #f
+                      'a
+                      (test-assert 'lazy-evaluation-fail #f)))
       (test-eqv
        'return-first-non-false
+       'b
        (concurrent-or (finite-loop 0 4 #f)
                       (finite-loop 1 8 'a)
-                      (finite-loop 2 6 'b))
-       'b)
-      (test-eqv 'counts0 (vector-ref counts 0) 4)
-      (test-eqv 'counts1 (vector-ref counts 1) 7)
-      (test-eqv 'counts2 (vector-ref counts 2) 6))
+                      (finite-loop 2 6 'b)))
+      (test-eqv 'counts0 4 (vector-ref counts 0))
+      (test-eqv 'counts1 7 (vector-ref counts 1))
+      (test-eqv 'counts2 6 (vector-ref counts 2)))
     (lambda ()
       (test-end)))

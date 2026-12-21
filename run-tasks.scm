@@ -23,7 +23,6 @@
   (let* ((next-task #f)
          (queue (make-fifo))
          (dequeue (lambda () (fifo-dequeue queue)))
-         (empty? (lambda () (fifo-empty? queue)))
          (enqueue (lambda (task) (fifo-enqueue queue task)))
          (yield (lambda ()
                   (call-with-current-continuation
@@ -39,7 +38,7 @@
               (call-with-current-continuation
                (lambda (continue)
                  (set! next-task continue)))
-              (if (empty?)
+              (if (fifo-empty? queue)
                   result
                   (loop ((dequeue) yield enqueue)))))
           (lambda ()

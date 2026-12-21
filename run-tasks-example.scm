@@ -1,6 +1,6 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-(load "tasks.scm")
+(load "run-tasks.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Usage example for run-tasks
