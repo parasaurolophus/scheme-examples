@@ -93,10 +93,26 @@ continuations.
 - [run-tasks-example.scm](./run-tasks-example.scm)
 - [run-tasks-test.scm](./run-tasks-test.scm)
 
+### Run Tasks Until One returns Non-False
+
+- [first-true.scm](./first-true.scm)
+- [first-true-example.scm](./first-true-example.scm)
+- [first-true-test.scm](./first-true-test.scm)
+
+### Concurrent Or
+
+Like the built-in `or` operator, but with parameterized `task-yield`
+and `enqueue-task` variables bound so that expressions can interleave
+their execution as tasks (see `first-true`).
+
+- [concurrent-or.scm](./concurrent-or.scm)
+- [concurrent-or-example.scm](./concurrent-or-example.scm)
+- [concurrent-or-test.scm](./concurrent-or-test.scm)
+
 ### Dybvig & Hieb, 1988
 
-For posterity, D&H's classic implemetation of Haynes & Friedman's _engine_
-construct using Scheme's first-class continuations.
+For posterity, D&H's classic implemetation of Haynes & Friedman's
+_engine_ construct using Scheme's first-class continuations.
 
 - [engines.scm](./engines.scm)
 - [engines-example.scm](./engines-example.scm)

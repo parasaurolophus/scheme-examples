@@ -8,8 +8,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; first-true
 ;;
-;; Run the given thunks as tasks (see run-tasks) until one of them
-;; returns a value other than #f or they all complete.
+;; Run the given tasks (see run-tasks) until one of them returns a
+;; value other than #f or they all complete.
 ;;
 ;; Return the value of the first thunk to return a non-false value or
 ;; else #f.

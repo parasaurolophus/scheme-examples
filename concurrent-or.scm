@@ -8,10 +8,14 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Dynamic variable holding current yield procedure, if any.
 ;;
+;; See run-tasks
+;;
 (define task-yield (make-parameter (lambda () (error "concurrent-or not running"))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Dynamic variable holding current enqueue procedure, if any.
+;;
+;; See run-tasks
 ;;
 (define enqueue-task (make-parameter (lambda (task) (error "concurrent-or not running" task))))
 
