@@ -1,0 +1,105 @@
+;; Copyright (c) 2026 Kirk Rader
+
+;; An srfi/23 compatible version of error is defined by default in
+;; chicken. In racket, use:
+;;
+;; (#%require srfi/23)
+
+(import (scheme base))
+(load "data-structures.scm")
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; (run-tasks . tasks)
+;;
+;; Run the given tasks concurrently. Each task is a procedure of two
+;; arguments:
+;;
+;; yield   - invoke the next-task continuation after enqueuing a new
+;;           task to resume the current one
+;;
+;; enqueue - add a new task to the queue and continue execution of the
+;;           current one
+;;
+(define (run-tasks . tasks)
+  (let* ((next-task #f)
+         (queue (make-fifo))
+         (dequeue (lambda () (fifo-dequeue queue)))
+         (enqueue (lambda (task) (fifo-enqueue queue task)))
+         (yield (lambda ()
+                  (call-with-current-continuation
+                   (lambda (resume)
+                     (enqueue (lambda _ (resume #f)))
+                     (next-task #f))))))
+    (for-each enqueue tasks)
+    (let ((saved next-task))
+      (dynamic-wind
+          (lambda () #f)
+          (lambda ()
+            (let loop ((result #f))
+              (call-with-current-continuation
+               (lambda (continue)
+                 (set! next-task continue)))
+              (if (fifo-empty? queue)
+                  result
+                  (loop ((dequeue) yield enqueue)))))
+          (lambda ()
+            (set! next-task saved))))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; first-true
+;;
+;; Run the given tasks (see run-tasks) until one of them returns a
+;; value other than #f or they all complete.
+;;
+;; Return the value of the first thunk to return a non-false value or
+;; else #f.
+;;
+(define (first-true . tasks)
+  (call-with-current-continuation
+   (lambda (return)
+     (apply
+      run-tasks
+      (map
+       (lambda (task)
+         (lambda (yield enqueue)
+           (let ((result (task yield enqueue)))
+             (if result
+                 (return result)
+                 #f))))
+       tasks)))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Dynamic variable holding current yield procedure, if any.
+;;
+;; See run-tasks
+;;
+(define task-yield (make-parameter (lambda () (error "concurrent-or not running"))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Dynamic variable holding current enqueue procedure, if any.
+;;
+;; See run-tasks
+;;
+(define enqueue-task (make-parameter (lambda (task) (error "concurrent-or not running" task))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; concurrent-or
+;;
+;; Evaluate all of the given expressions wrapped in a call to
+;; first-true (q.v.) with task-yield and enqueue-task bound. So long
+;; as all the resulting tasks call task-yield appropriately, this is
+;; like the built-in or form but will evenutally return so long as at
+;; least one expression returns a non-false value within a finite
+;; amount of time.
+;;
+;; Return the value of the first expression that avaluates to a
+;; non-false value or else #f.
+(define-syntax concurrent-or
+  (syntax-rules ()
+    ((_) #f)
+    ((_ expr ...) (first-true
+                   (lambda (yield enqueue)
+                     (parameterize ((task-yield yield)
+                                    (enqueue-task enqueue))
+                       expr))
+                   ...))))

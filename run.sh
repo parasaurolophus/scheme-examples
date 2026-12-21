@@ -1,6 +1,6 @@
 #!/bin/sh
 
-for f in *-example.scm; do
+for f in *-examples.scm; do
     echo $f:
     csi -s $f
     echo ''

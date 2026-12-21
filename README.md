@@ -31,21 +31,17 @@ be to:
 
 Efficient, dynamic data structures implemented entirely using `cons` cells.
 
-### First In, First Out Queue
-
-- [fifo.scm](./fifo.scm)
-- [fifo-example.scm](./fifo-example.scm)
-- [fifo-test.scm](./fifo-test.scm)
-
-### Last In, First Out Queue
-
-- [lifo.scm](./lifo.scm)
-- [lifo-example.scm](./lifo-example.scm)
-- [lifo-test.scm](./lifo-test.scm)
+- [data-structures.scm](./data-structures.scm)
+- [data-structures-examples.scm](./data-structures-examples.scm)
+- [data-structures-test.scm](./data-structures-test.scm)
 
 ## Tail-Call Optimization
 
 Implementation of classic recursive algorithms using tail-calls.
+
+- [tail-recursion.scm](./tail-recursion.scm)
+- [tail-recursion-examples.scm](./tail-recursion-examples.scm)
+- [tail-recursion-tests.scm](./tail-recursion-tests.scm)
 
 ### Tail-Recursive Factorial Function
 
@@ -59,10 +55,6 @@ f(x - 1, \ x \times a), & \text{otherwise}
 \end{cases}
 \end{align*}
 $$
-
-- [factorial.scm](./factorial.scm)
-- [factorial-example.scm](./factorial-example.scm)
-- [factorial-test.scm](./factorial-test.scm)
 
 ### Tail-Recursive Fibonacci Function
 
@@ -78,36 +70,14 @@ a_1, & \text{if} \ x = 1 \\
 \end{align*}
 $$
 
-- [fibonacci.scm](./fibonacci.scm)
-- [fibonacci-example.scm](./fibonacci-example.scm)
-- [fibonacci-test.scm](./fibonacci-test.scm)
-
 ## Concurrency from Continuations
 
 Non-trivial, non-sequential flow-of-control constructs using first-class
 continuations.
 
-### Round-Robin, Cooperative Multitasking Using First-Class Continuations
-
-- [run-tasks.scm](./run-tasks.scm)
-- [run-tasks-example.scm](./run-tasks-example.scm)
-- [run-tasks-test.scm](./run-tasks-test.scm)
-
-### Run Tasks Until One returns Non-False
-
-- [first-true.scm](./first-true.scm)
-- [first-true-example.scm](./first-true-example.scm)
-- [first-true-test.scm](./first-true-test.scm)
-
-### Concurrent Or
-
-Like the built-in `or` operator, but with parameterized `task-yield`
-and `enqueue-task` variables bound so that expressions can interleave
-their execution as tasks (see `first-true`).
-
-- [concurrent-or.scm](./concurrent-or.scm)
-- [concurrent-or-example.scm](./concurrent-or-example.scm)
-- [concurrent-or-test.scm](./concurrent-or-test.scm)
+- [concurrency.scm](./concurrency.scm)
+- [concurrency-examples.scm](./concurrency-examples.scm)
+- [concurrency-test.scm](./concurrency-test.scm)
 
 ### Dybvig & Hieb, 1988
 
@@ -119,6 +89,10 @@ _engine_ construct using Scheme's first-class continuations.
 - [engines-test.scm](./engines-test.scm)
 
 ## Continuation Passing Style
+
+- [cps.scm](./cps.scm)
+- [cps-examples.scm](./cps-examples.scm)
+- [cps-tests.scm](./cps-tests.scm)
 
 _Note that the phrase "Continuation Passing Style" (CPS) refers to a
 coding style that is not directly related to Scheme's first-class
@@ -151,27 +125,15 @@ expands to:
 ((lambda (sum) sum) (+ 1 2 3))
 ```
 
-- [cps.scm](./cps.scm)
-- [cps-example.scm](./cps-example.scm)
-- [cps-test.scm](./cps-test.scm)
-
 ### Tail-recursive Functions Re-Implemented in CPS
 
 Same as previous [tail-recursive
 factorial](#tail-recursive-factorial-function) but implemented using
 Continuation Passing Style.
 
-- [cps-factorial.scm](./cps-factorial.scm)
-- [cps-factorial-example.scm](./cps-factorial-example.scm)
-- [cps-factorial-test.scm](./cps-factorial-test.scm)
-
 Same as previous [tail-recursive
 fibonacci](#tail-recursive-fibonacci-function) but implemented using
 Continuation Passing Style.
-
-- [cps-fibonacci.scm](./cps-fibonacci.scm)
-- [cps-fibonacci-example.scm](./cps-fibonacci-example.scm)
-- [cps-fibonacci-test.scm](./cps-fibonacci-test.scm)
 
 [CHICKEN 6]: https://wiki.call-cc.org/
 [Racket]: https://racket-lang.org/

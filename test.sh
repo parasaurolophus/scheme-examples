@@ -1,5 +1,5 @@
 #!/bin/sh
 
-for t in *-test.scm; do
+for t in *-tests.scm; do
     csi -s $t
 done
