@@ -33,7 +33,7 @@ Efficient, dynamic data structures implemented entirely using `cons` cells.
 
 - [data-structures.scm](./data-structures.scm)
 - [data-structures-examples.scm](./data-structures-examples.scm)
-- [data-structures-test.scm](./data-structures-test.scm)
+- [data-structures-tests.scm](./data-structures-tests.scm)
 
 ## Tail-Call Optimization
 
@@ -77,7 +77,7 @@ continuations.
 
 - [concurrency.scm](./concurrency.scm)
 - [concurrency-examples.scm](./concurrency-examples.scm)
-- [concurrency-test.scm](./concurrency-test.scm)
+- [concurrency-tests.scm](./concurrency-tests.scm)
 
 ### Dybvig & Hieb, 1988
 
@@ -92,7 +92,7 @@ _engine_ construct using Scheme's first-class continuations.
 
 - [cps.scm](./cps.scm)
 - [cps-examples.scm](./cps-examples.scm)
-- [cps-tests.scm](./cps-tests.scm)
+- [cps-testss.scm](./cps-tests.scm)
 
 _Note that the phrase "Continuation Passing Style" (CPS) refers to a
 coding style that is not directly related to Scheme's first-class
