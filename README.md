@@ -35,6 +35,52 @@ Efficient, dynamic data structures implemented entirely using `cons` cells.
 - [data-structures-examples.scm](./data-structures-examples.scm)
 - [data-structures-tests.scm](./data-structures-tests.scm)
 
+### FIFO Queue
+
+```scheme
+(let ((fifo (make-fifo 1 2 3)))
+    (let loop ((empty? (fifo-empty? fifo)))
+        (cond
+            (empty? #f)
+            (else
+                (display (fifo-dequeue fifo))
+                (newline)
+                (loop (fifo-empty? fifo))))))
+```
+
+Produces the following output:
+
+```
+1
+2
+3
+```
+
+and returns `#f`.
+
+### LIFO Queue
+
+```scheme
+(let ((lifo (make-lifo 1 2 3)))
+    (let loop ((empty? (lifo-empty? lifo)))
+        (cond
+            (empty? #f)
+            (else
+                (display (lifo-dequeue lifo))
+                (newline)
+                (loop (lifo-empty? lifo))))))
+```
+
+Produces the following output:
+
+```
+3
+2
+1
+```
+
+and returns `#f`.
+
 ## Tail-Call Optimization
 
 Implementation of classic recursive algorithms using tail-calls.
@@ -56,6 +102,10 @@ f(x - 1, \ x \times a), & \text{otherwise}
 \end{align*}
 $$
 
+```scheme
+(factorial 3) ; -> 6
+```
+
 ### Tail-Recursive Fibonacci Function
 
 $$
@@ -69,6 +119,10 @@ a_1, & \text{if} \ x = 1 \\
 \end{cases}
 \end{align*}
 $$
+
+```scheme
+(fibonacci 7) ; -> 13
+```
 
 ## Concurrency from Continuations
 
@@ -127,9 +181,17 @@ expands to:
 
 ### Tail-recursive Functions Re-Implemented in CPS
 
+```scheme
+(cps-factorial 3 (lambda (x) x)) ; -> 6
+```
+
 Same as previous [tail-recursive
 factorial](#tail-recursive-factorial-function) but implemented using
 Continuation Passing Style.
+
+```scheme
+(cps-fibonacci 7 (lambda (x) x)) ; -> 13
+```
 
 Same as previous [tail-recursive
 fibonacci](#tail-recursive-fibonacci-function) but implemented using
