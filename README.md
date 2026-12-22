@@ -181,6 +181,20 @@ expands to:
 
 ### Tail-recursive Functions Re-Implemented in CPS
 
+$$
+\begin{align*}
+\mathop{factorial_{cps}}(n, \ c) & = \mathop{f_{cps}}(n, \ 1, \ c) \\
+\text{where} \ \mathop{f_{cps}}(x_0, \ a_0, \ c) & =
+\begin{cases}
+c(a_0), & \text{if} \ x_0 <= 1 \\
+\mathop{-_{cps}}(x_0, \ 1, \lambda x_1 . \mathop{\times_{cps}}(x_0, \ a_0, \ \lambda a_1 . \mathop{f_{cps}}(x_1, \ a_1, \ c))), & \text{otherwise}
+\end{cases}
+\end{align*}
+$$
+
+Assuming $\mathop{-_{cps}}$ and $\mathop{\times_{cps}}$ are the CPS forms of the
+subtraction and multiplication operators, respectively.
+
 ```scheme
 (cps-factorial 3 (lambda (x) x)) ; -> 6
 ```
@@ -188,6 +202,21 @@ expands to:
 Same as previous [tail-recursive
 factorial](#tail-recursive-factorial-function) but implemented using
 Continuation Passing Style.
+
+$$
+\begin{align*}
+\mathop{fibonacci_{cps}}(n, \ c) & = \mathop{fib_{cps}}(n, \ 0, \ 1, \ c) \\
+\text{where} \ \mathop{fib_{cps}}(x_0, \ a_0, \ a_1, \ c) & =
+\begin{cases}
+c(a_0), & \text{if} \ x_0 < 1 \\
+c(a_1), & \text{if} \ x_0 < 2 \\
+\mathop{-_{cps}}(x_0, \ 1, \ \lambda x_1 . \mathop{+_{cps}}(a_0, \ a_1, \lambda a_2 . \mathop{fib_{cps}}(x_1, \ a_1, \ a_2, c))), & \text{otherwise}
+\end{cases}
+\end{align*}
+$$
+
+Assuming $\mathop{-_{cps}}$ and $\mathop{+_{cps}}$ are the CPS forms of the
+subtraction and addition operators, respectively.
 
 ```scheme
 (cps-fibonacci 7 (lambda (x) x)) ; -> 13
