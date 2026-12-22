@@ -36,7 +36,6 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Usage example for first-true
-;; Usage example for first-true
 ;;
 ;; Expected output:
 ;;
@@ -87,17 +86,17 @@
 ;; Expected output:
 ;;
 ;;     a 0
+;;     ∞ 0
 ;;     b 0
-;;     c 0
 ;;     a 1
+;;     ∞ 1
 ;;     b 1
-;;     c 1
+;;     ∞ 2
 ;;     b 2
-;;     c 2
+;;     ∞ 3
 ;;     b 3
-;;     c 3
-;;     b 4
-;;     c
+;;     ∞ 4
+;;     b
 ;;
 (let ((finite-loop (lambda (label n value)
                      (let loop ((count 0))
@@ -110,9 +109,9 @@
                               (loop (+ count 1)))
                              (else
                               value)))))
-      (infinite-loop (lambda (label)
+      (infinite-loop (lambda ()
                        (let loop ((count 0))
-                         (display label)
+                         (display '∞)
                          (display " ")
                          (display count)
                          (newline)
@@ -124,6 +123,6 @@
   (display
    (concurrent-or
     (finite-loop 'a 2 #f)
-    (infinite-loop 'b)
-    (finite-loop 'c 4 'c)))
+    (infinite-loop)
+    (finite-loop 'b 4 'b)))
   (newline))

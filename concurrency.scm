@@ -1,11 +1,10 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-;; An srfi/23 compatible version of error is defined by default in
-;; chicken. In racket, use:
-;;
-;; (#%require srfi/23)
-
+;; Tell CHICKEN 6 to provide R7RS (error, make-parameter, and
+;; parameterize)
 (import (scheme base))
+
+;; make-fifo, fifo-enqueue, fifo-dequeue, etc.
 (load "data-structures.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

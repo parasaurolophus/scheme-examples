@@ -23,8 +23,8 @@
 ;;         (+ 1 2))
 ;;
 ;; Note that tail-call optimization means that, in Scheme, CPS is not
-;; intrinsically subject to stack overflow issues but care must be
-;; in designing programs in this style (though there are rarely
+;; intrinsically subject to stack overflow issues but care must be in
+;; designing programs in this style (though there are rarely
 ;; compelling reasons to do so at the application level).
 (define-syntax cps
   (syntax-rules ()
@@ -44,21 +44,22 @@
 ;; where f(x₀, a₀, c) = {
 ;;                       \_ cps-(x₀, 1, λx₁.cps*(x₀, a₀, λa₁.f(x₁, a₁, c))), otherwise
 ;;
-;; asuming cps- and cps* are the CPS subtraction and multiplication functions.
+;; asuming cps- and cps* are the CPS subtraction and multiplication
+;; functions.
 ;;
 (define (cps-factorial n continue)
-  (letrec ((f (lambda (x0 a0 cont)
+  (letrec ((f (lambda (x0 a0 c)
                 (if (< x0 2)
-                    (cont a0)
+                    (c a0)
                     (cps - x0 1
                          (lambda (x1)
                            (cps * x0 a0
                                 (lambda (a1)
-                                  (f x1 a1 cont))))))))
-           (sanitize (lambda (x0 cont)
+                                  (f x1 a1 c))))))))
+           (sanitize (lambda (x0 c)
                        (cps inexact->exact x0
                             (lambda (x1)
-                              (cps round x1 cont))))))
+                              (cps round x1 c))))))
     (sanitize n (lambda (x) (f x 1 continue)))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -72,18 +73,19 @@
 ;; where fib(x₀, a₀, a₁, c) = {   c(a₁),                                                 if x₀ < 2
 ;;                             \_ cps-(x₀, 1, λx₁.cps+(a₀, a₁, λa₂.fib(x₁, a₁, a₂, c))), otherwise
 ;;
-;; assuming that cps- and cps+ are the CPS subtraction and addition functions.
+;; assuming that cps- and cps+ are the CPS subtraction and addition
+;; functions.
 ;;
 (define (cps-fibonacci n continue)
-  (letrec ((fib (lambda (x0 a0 a1 cont)
+  (letrec ((fib (lambda (x0 a0 a1 c)
                   (cond ((< x0 1)
-                         (cont a0))
+                         (c a0))
                         ((< x0 2)
-                         (cont a1))
+                         (c a1))
                         (else
                          (cps - x0 1
                               (lambda (x1)
                                 (cps + a0 a1
                                      (lambda (a2)
-                                       (fib x1 a1 a2 cont))))))))))
+                                       (fib x1 a1 a2 c))))))))))
     (fib n 0 1 continue)))

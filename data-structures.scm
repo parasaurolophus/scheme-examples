@@ -1,8 +1,8 @@
 ;; Copyright (c) 2026 Kirk Rader
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Return a newly created First In, First Out queue containing the given
-;; elements
+;; Return a newly created First In, First Out queue containing the
+;; given elements
 ;;
 (define (make-fifo . elements)
   (let ((fifo (cons '() '())))
@@ -26,7 +26,8 @@
         (error "empty fifo"))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Return #t if the given fifo queue contains no elements, #f otherwise.
+;; Return #t if the given fifo queue contains no elements, #f
+;; otherwise.
 ;;
 (define (fifo-empty? fifo)
   (null? (car fifo)))
@@ -49,8 +50,8 @@
   (length (car fifo)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Return a newly created Last In, First Out queue containing the given
-;; elements
+;; Return a newly created Last In, First Out queue containing the
+;; given elements
 ;;
 (define (make-lifo . elements)
   (let ((lifo '(())))
@@ -72,7 +73,8 @@
         (error "empty lifo"))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Return #t if the given lifo queue contains no elements, #f otherwise.
+;; Return #t if the given lifo queue contains no elements, #f
+;; otherwise.
 ;;
 (define (lifo-empty? lifo)
   (null? (car lifo)))

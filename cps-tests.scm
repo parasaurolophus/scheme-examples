@@ -3,9 +3,14 @@
 (import srfi-64)
 (load "cps.scm")
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Unit tests for cps, cps-factorial, cps-fibonacci
+;;
 (dynamic-wind
+
     (lambda ()
       (test-begin "cps-tests" 6))
+
     (lambda ()
 
       ;; Unit tests for cps
@@ -85,5 +90,6 @@
            (test-equal 'cps-fibonacci-result
                        '(0 0 1 1 2 3 5 8 13 21 34)
                        result)))))
+
     (lambda ()
       (test-end)))

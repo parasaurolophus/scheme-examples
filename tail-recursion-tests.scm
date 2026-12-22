@@ -7,8 +7,10 @@
 ;; Unit tests for tail-recursive functions
 ;;
 (dynamic-wind
+
     (lambda ()
       (test-begin "tail-recursion-tests" 15))
+
     (lambda ()
 
       ;; Unit tests for factorial
@@ -24,5 +26,6 @@
         (cond ((pair? expected)
                (test-eqv 'result (fibonacci n) (car expected))
                (loop (+ n 1) (cdr expected))))))
+
     (lambda ()
       (test-end)))
