@@ -1,10 +1,6 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-;; Tell CHICKEN 6 to provide R7RS (error, make-parameter, and
-;; parameterize)
 (import (scheme base))
-
-;; make-fifo, fifo-enqueue, fifo-dequeue, etc.
 (load "data-structures.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
