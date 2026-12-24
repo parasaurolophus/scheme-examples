@@ -124,6 +124,138 @@ $$
 (fibonacci 7) ; -> 13
 ```
 
+## Dynamic Binding
+
+- [dynamic-let.scm](./dynamic-let.scm)
+- [dynamic-let-examples.scm](./dynamic-let-examples.scm)
+- [dynamic-let-tests.scm](./dynamic-let-tests.scm)
+
+The earliest versions of Lisp bound all variables in a single, global
+environment. This gave Lisp semantics similar to Church's original
+λ-Calculus, but made `lambda` expressions in Lisp highly susceptible
+to bugs due to unintended variable capture. The solution was to
+introduce lexical closures into Lisp's semantics such that a
+procedure, considered as a first-class data-object, encapsulates the
+lexical environment in which it was created without the need for the
+programmer to take ɑ-conversions into account under most
+circumstances. But by the time closures became the norm in Lisp
+dialects (including Scheme) a number of idioms had emerged that relied
+on the ability for lexically disjoint `lambda` expressions to share a
+common set of variable bindings when invoked in overlapping dynamic
+execution contexts. To lessen the hew and cry that resulted from such
+a massively breaking change to Lisp semantics, most Lisp dialects
+(though famously _not_ Scheme, at least in its purest RⁿRS forms)
+provide alternative `let`-like forms for dynamically changing the
+value of variables without creating new bindings. The macro defined in
+[dynamic-let.scm](./dynamic-let.scm) provides a R⁵RS-compatible
+implmentation of such a `let`-like form.
+
+For example, given:
+
+```scheme
+(define foo 'baz)
+(define bar 'waka)
+
+(define (p)
+  (newline)
+  (display foo)
+  (newline)
+  (display bar)
+  (newline))
+
+(p)
+```
+
+displays the following output:
+
+```
+baz
+waka
+```
+
+and:
+
+```scheme
+(let ((foo 'hoo1)
+      (bar 'hoo2))
+  (p))
+```
+
+also displays:
+
+```
+baz
+waka
+```
+
+because the lexically-scoped bindings of `foo` and `bar` in the `let`
+form bear no relationship to the globally scoped bindings visible to
+`p`. However, the following:
+
+```scheme
+(dynamic-let ((foo 'hoo1)
+              (bar 'hoo2))
+  (p))
+
+(p)
+```
+
+displays:
+
+```
+hoo1
+hoo2
+
+baz
+waka
+```
+
+because `dynamic-let` sets and restores the values of the global
+bindings of `foo` and `bar` rather than introducing a new lexical
+scope that happens to contain variables with the same names as the
+global ones.
+
+This provides functionality similar to that provided by
+`make-parameter` and `parameterize` in R⁷RS except that `dynamic-let`
+operates directly on ordinary variables without wrapping the value in
+an accessor procedure. Which is "better" is a matter of taste and
+use-case: if you need the extra power conferred by passing parameters
+to converter functions for dynamic variables, then `make-parameter` /
+`parameterize` has you covered while `dynamic-let` does
+not. Conversely, if your use-case is the very common (pun-intended re:
+`defvar` and "special" variables in Common Lisp) one of simply wanting
+to share lexical bindings of plain variables between dynamic scopes,
+then `dynamic-let` imposes less overhead at run time than
+`make-parameter` / `parameterize`.
+
+Further, note that `dynamic-let` is _not_ the same thing as Common
+Lisp's "special" variables, even though both can be used for similar
+purposes. For a binding to be global in Common Lisp the variable's
+name must be explicitly declared to be special (either at the point of
+what would otherwise be a lexical binding, using `declare`, or
+globally using `defvar`). Conversely, there is nothing special about
+variables used with `dynamic-let`. I.e. the "magic" of dynamic
+"binding" is in the `dynamic-let` form rather than a property of the
+bindings, themselves. The difference is that the Common Lisp
+specification does not define a global environment while Scheme
+does. The behavior of `(setq x 'y)` outside of the lexical scope of
+any binding form (`lambda`, `let` etc.) for `x` in Common Lisp is
+undefined and different implementations may behave differently. In
+Scheme, by contrast, the behavior of `(set! x 'y)` is well-defined,
+even at the top level. In particular, the top-level environment
+behaves like an outermost lexical scope within which all lexical
+binding forms are enclosed. New, ordinary bindings can be introduced
+into any lexical scope using `define`. In Common Lisp, by contrast,
+top-level `defvar` forms introduce new, special bindings that cut
+across all lexical scopes. The practical difference is that
+`dynamic-let` can be used with ordinary binding forms to "mix and
+match" access to particular variables in both lexically and
+dynamically scoped styles, while in Common Lisp a given binding is
+always either lexical or "special." In that regard, `make-parameter` /
+`parameterize` is similar to Common Lisp except with an even more
+extreme syntactic and semantic distinction in types between lexical
+and dynamic bindings.
+
 ## Concurrency from Continuations
 
 Non-trivial, non-sequential flow-of-control constructs using first-class
@@ -192,7 +324,7 @@ c(a_0), & \text{if} \ x_0 <= 1 \\
 \end{align*}
 $$
 
-Assuming $\mathop{-_{cps}}$ and $\mathop{\times_{cps}}$ are the CPS forms of the
+Assuming $-_{cps}$ and $\times_{cps}$ are the CPS forms of the
 subtraction and multiplication operators, respectively.
 
 ```scheme
@@ -215,8 +347,8 @@ c(a_1), & \text{if} \ x_0 < 2 \\
 \end{align*}
 $$
 
-Assuming $\mathop{-_{cps}}$ and $\mathop{+_{cps}}$ are the CPS forms of the
-subtraction and addition operators, respectively.
+Assuming $-_{cps}$ and $+_{cps}$ are the CPS forms of the subtraction
+and addition operators, respectively.
 
 ```scheme
 (cps-fibonacci 7 (lambda (x) x)) ; -> 13

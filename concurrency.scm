@@ -1,7 +1,7 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-(import (scheme base))
 (load "data-structures.scm")
+(load "dynamic-let.scm")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; (run-tasks . tasks)
@@ -68,14 +68,14 @@
 ;;
 ;; See run-tasks
 ;;
-(define task-yield (make-parameter (lambda () (error "concurrent-or not running"))))
+(define task-yield (lambda () (error "concurrent-or not running")))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Dynamic variable holding current enqueue procedure, if any.
 ;;
 ;; See run-tasks
 ;;
-(define enqueue-task (make-parameter (lambda (task) (error "concurrent-or not running" task))))
+(define enqueue-task (lambda (task) (error "concurrent-or not running" task)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; concurrent-or
@@ -94,7 +94,7 @@
     ((_) #f)
     ((_ expr ...) (first-true
                    (lambda (yield enqueue)
-                     (parameterize ((task-yield yield)
-                                    (enqueue-task enqueue))
-                       expr))
+                     (dynamic-let ((task-yield yield)
+                                   (enqueue-task enqueue))
+                                  expr))
                    ...))))

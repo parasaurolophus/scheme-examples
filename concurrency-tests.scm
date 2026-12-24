@@ -88,7 +88,7 @@
                             (let loop ((count 0))
                               (cond ((< count n)
                                      (vector-set! counts index (+ (vector-ref counts index) 1))
-                                     ((task-yield))
+                                     (task-yield)
                                      (loop (+ count 1)))
                                     (else value))))))
         (test-eqv
@@ -102,7 +102,7 @@
         (test-eqv
          'enqueue-task-test
          'a
-         (concurrent-or (begin ((enqueue-task) (lambda _ 'a)) #f)))
+         (concurrent-or (begin (enqueue-task (lambda _ 'a)) #f)))
         (test-eqv
          'lazy-evaluation-test
          'a

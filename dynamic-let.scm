@@ -1,0 +1,70 @@
+;; Copyright (c) 2026 Kirk Rader
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; Temporarily set currently bound variables to new values within the
+;; dynamic extent of dynamic-let.
+;;
+;; I.e. this is like let, but sets and restores the values of the
+;; specified existing variables without introducing a new lexical
+;; scope on (re-)entry and exit.
+;;
+;; Note that this is a R5RS-compatible, old-school Lisp way of
+;; providing similar functionality to that which is intended by
+;; make-parameter and parameterize from R7RS but without introducing
+;; the extra closure required by the newer spec. I.e. in this case the
+;; dynamic variables remain simple variables not requiring
+;; de-referencing by invoking them as procedures but without the extra
+;; features conferred by supporting extra conversion arguments to such
+;; procedures. Which is "better" is a matter of taste and
+;; use-case. But, as noted, this version confirms to ancient Lisp
+;; tradition and more closely aligns with "pure" λ-Calculus semantics.
+;;
+(define-syntax dynamic-let
+  (syntax-rules ()
+
+    ((_) #f)
+
+    ((_ ()) #f)
+
+    ((_ () body ...) (begin body ...))
+
+    ((_ ((name expression) ...))
+     (dynamic-let ((name expression) ...) #f))
+
+    ((_ ((name expression) ...) body ...)
+     (_dynamic-let-helper
+      (name ...)
+      ()
+      ()
+      ((name expression) ...)
+      body ...))))
+
+(define-syntax _dynamic-let-helper
+  (syntax-rules ()
+
+    ((_ ()
+        (saved ...)
+        (value ...)
+        ((name expression) ...)
+        body ...)
+     (let ((saved name) ...)
+       (let ((value expression) ...)
+         (dynamic-wind
+             (lambda () (set! name value) ...)
+             (lambda () body ...)
+             (lambda ()
+               (begin
+                 (set! value name)
+                 (set! name saved))
+               ...)))))
+
+    ((_ (name1 name2 ...)
+        (saved ...)
+        (value ...)
+        ((name expression) ...)
+        body ...)
+     (_dynamic-let-helper (name2 ...)
+                          (temp1 saved ...)
+                          (temp2 value ...)
+                          ((name expression) ...)
+                          body ...))))

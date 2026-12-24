@@ -105,7 +105,7 @@
                               (display " ")
                               (display count)
                               (newline)
-                              ((task-yield))
+                              (task-yield)
                               (loop (+ count 1)))
                              (else
                               value)))))
@@ -115,7 +115,7 @@
                          (display " ")
                          (display count)
                          (newline)
-                         ((task-yield))
+                         (task-yield)
                          (loop (+ count 1))))))
   (newline)
   (display "concurrent-or")
