@@ -22,27 +22,48 @@
 (define-syntax dynamic-let
   (syntax-rules ()
 
+    ;; missing expressions, empty body
     ((_) #f)
 
+    ;; empty expressions & body
     ((_ ()) #f)
 
+    ;; empty expressions
     ((_ () body ...) (begin body ...))
 
+    ;; empty body
     ((_ ((name expression) ...))
      (dynamic-let ((name expression) ...) #f))
 
+    ;; invoke helper for standard case
     ((_ ((name expression) ...) body ...)
-     (_dynamic-let-helper
+     (dynamic-let
+      "helper"
       (name ...)
       ()
       ()
       ((name expression) ...)
-      body ...))))
+      body ...))
 
-(define-syntax _dynamic-let-helper
-  (syntax-rules ()
+    ;; add temporary variables for the next name
+    ((_ "helper"
+        (name1 name2 ...)
+        (saved1 ...)
+        (value1 ...)
+        ((name expression) ...)
+        body ...)
+     (dynamic-let
+      "helper"
+      (name2 ...)
+      (saved2 saved1 ...)
+      (value2 value1 ...)
+      ((name expression) ...)
+      body ...))
 
-    ((_ ()
+    ;; emit final transformation when all names have been assigned
+    ;; temporary variables
+    ((_ "helper"
+        ()
         (saved ...)
         (value ...)
         ((name expression) ...)
@@ -56,15 +77,4 @@
                (begin
                  (set! value name)
                  (set! name saved))
-               ...)))))
-
-    ((_ (name1 name2 ...)
-        (saved1 ...)
-        (value1 ...)
-        ((name expression) ...)
-        body ...)
-     (_dynamic-let-helper (name2 ...)
-                          (saved2 saved1 ...)
-                          (value2 value1 ...)
-                          ((name expression) ...)
-                          body ...))))
+               ...)))))))
