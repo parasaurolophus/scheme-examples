@@ -22,10 +22,10 @@ be to:
 2. Replace the various `import` forms with corresponding `#%require`
    forms, e.g.:
 
-        #lang r5rs
+        #lang r5rs          ;; <- add this
 
-        ; (import srfi-64)
-        (#%require srfi/64)
+        ;; (import srfi-64)    <- replace this
+        (#%require srfi/64) ;; <- with this
 
 ## Data Structures
 
@@ -193,9 +193,10 @@ form bear no relationship to the globally scoped bindings visible to
 `p`. However, the following:
 
 ```scheme
-(dynamic-let ((foo 'hoo1)
-              (bar 'hoo2))
-  (p))
+(dynamic-let
+ ((foo 'hoo1)
+  (bar 'hoo2))
+ (p))
 
 (p)
 ```
@@ -232,29 +233,28 @@ Further, note that `dynamic-let` is _not_ the same thing as Common
 Lisp's "special" variables, even though both can be used for similar
 purposes. For a binding to be global in Common Lisp the variable's
 name must be explicitly declared to be special (either at the point of
-what would otherwise be a lexical binding, using `declare`, or
-globally using `defvar`). Conversely, there is nothing special about
-variables used with `dynamic-let`. I.e. the "magic" of dynamic
-"binding" is in the `dynamic-let` form rather than a property of the
-bindings, themselves. The difference is that the Common Lisp
-specification does not define a global environment while Scheme
-does. The behavior of `(setq x 'y)` outside of the lexical scope of
-any binding form (`lambda`, `let` etc.) for `x` in Common Lisp is
-undefined and different implementations may behave differently. In
-Scheme, by contrast, the behavior of `(set! x 'y)` is well-defined,
-even at the top level. In particular, the top-level environment
-behaves like an outermost lexical scope within which all lexical
-binding forms are enclosed. New, ordinary bindings can be introduced
-into any lexical scope using `define`. In Common Lisp, by contrast,
-top-level `defvar` forms introduce new, special bindings that cut
-across all lexical scopes. The practical difference is that
-`dynamic-let` can be used with ordinary binding forms to "mix and
-match" access to particular variables in both lexically and
-dynamically scoped styles, while in Common Lisp a given binding is
-always either lexical or "special." In that regard, `make-parameter` /
-`parameterize` is similar to Common Lisp except with an even more
-extreme syntactic and semantic distinction in types between lexical
-and dynamic bindings.
+what would otherwise be a lexical binding using `declare` or globally
+using `defvar`). Conversely, there is nothing special about variables
+used with `dynamic-let`. I.e. the "magic" of dynamic "binding" is in
+the `dynamic-let` form rather than a property of the bindings,
+themselves. The difference is that the Common Lisp specification does
+not define a global environment while Scheme does. The behavior of
+`(setq x 'y)` outside of the lexical scope of any binding form
+(`lambda`, `let` etc.) for `x` in Common Lisp is undefined and
+different implementations may behave differently. In Scheme, by
+contrast, the behavior of `(set! x 'y)` is well-defined, even at the
+top level. In particular, the top-level environment behaves like an
+outermost lexical scope within which all lexical binding forms are
+enclosed. New, ordinary bindings can be introduced into any lexical
+scope using `define`. In Common Lisp, by contrast, top-level `defvar`
+forms introduce new, special bindings that cut across all lexical
+scopes. The practical difference is that `dynamic-let` can be used
+with ordinary binding forms to "mix and match" access to particular
+variables in both lexically and dynamically scoped styles, while in
+Common Lisp a given binding is always either lexically scoped or
+"special." In that regard, `make-parameter` / `parameterize` is
+similar to Common Lisp except with an even more extreme syntactic and
+semantic distinction in types between lexical and dynamic bindings.
 
 ## Concurrency from Continuations
 
@@ -288,13 +288,13 @@ basic principle of continuation passing style is always to pass as a
 parameter the location where execution should continue after a called
 procedure completes rather than relying on the implicit
 return-to-caller behavior of the direct calling style built into most
-programming languages, including Scheme. While CPS has become a staple
-of programming language theorists and compiler designers, it is rarely
-used in real-world programs for good reason, as can be seen from the
-following examples. That said, CPS can be viewed as the ultimate
-apotheosis of the functional programming style where every aspect of a
-program's semantics, including each procedure's "return" value, is
-represented as parameters explicitly passed between composed
+programming languages (including Scheme). While CPS has become a
+staple of programming language theorists and compiler designers, it is
+rarely used in real-world application code for good reason, as can be
+seen from the following examples. That said, CPS can be viewed as the
+ultimate apotheosis of the functional programming style where every
+aspect of a program's semantics, including each procedure's "return"
+value, is represented as parameters explicitly passed between composed
 functions._
 
 ### A Macro Allowing Any Scheme Procedure to be Invoked in CPS
