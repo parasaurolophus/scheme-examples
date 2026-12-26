@@ -10,32 +10,28 @@
 ;;
 ;; Note that this is a R5RS-compatible, old-school Lisp way of
 ;; providing similar functionality to that which is intended by
-;; make-parameter and parameterize from R7RS but without introducing
-;; the extra closure required by the newer spec. I.e. in this case the
-;; dynamic variables remain simple variables not requiring
-;; de-referencing by invoking them as procedures but without the extra
-;; features conferred by supporting extra conversion arguments to such
-;; procedures. Which is "better" is a matter of taste and
-;; use-case. But, as noted, this version conforms to ancient Lisp
-;; tradition and more closely aligns with "pure" λ-Calculus semantics.
+;; `make-parameter` and `parameterize` from R7RS but without
+;; introducing the extra closure required by the newer spec. I.e. in
+;; this case the dynamic variables remain simple variables not
+;; requiring de-referencing by invoking them as procedures but without
+;; the additional features conferred by supporting extra conversion
+;; arguments to such procedures. Which is "better" is a matter of
+;; taste and use-case. But, as noted, this version conforms to ancient
+;; Lisp tradition and more closely aligns with "pure" λ-Calculus
+;; syntax and semantics.
 ;;
 (define-syntax dynamic-let
   (syntax-rules ()
 
-    ;; missing expressions, empty body
-    ((_) #f)
+    ((_) (syntax-error "dynamic-let: missing variables, empty body"))
 
-    ;; empty expressions & body
-    ((_ ()) #f)
+    ((_ ()) (syntax-error "dynamic-let: empty variables & body"))
 
-    ;; empty expressions
-    ((_ () body ...) (begin body ...))
+    ((_ () body ...) (syntax-error "dynamic-let: empty variables"))
 
-    ;; empty body
-    ((_ ((name expression) ...))
-     (dynamic-let ((name expression) ...) #f))
+    ((_ ((name expression) ...)) (syntax-error "dynamic-let: empty body"))
 
-    ;; invoke helper for standard case
+    ;; invoke helper
     ((_ ((name expression) ...) body ...)
      (dynamic-let
       "helper"

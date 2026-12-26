@@ -30,49 +30,40 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "dynamic-let-tests" 50))
+      (test-begin "dynamic-let-tests" 34))
 
     (lambda ()
-      (let ((count 0))
 
-        (assert "initial" 'hoo1 'hoo2 'hoo3)
+      (assert "initial" 'hoo1 'hoo2 'hoo3)
 
-        (let ((foo 'hoo4)
-              (bar 'hoo5)
-              (baz 'hoo6))
-          (assert "lexical" 'hoo1 'hoo2 'hoo3))
+      (let ((foo 'hoo4)
+            (bar 'hoo5)
+            (baz 'hoo6))
+        (assert "lexical" 'hoo1 'hoo2 'hoo3))
 
-        (test-eqv "empty" (dynamic-let) #f)
-        (assert "initial" 'hoo1 'hoo2 'hoo3)
+      (test-error "empty" #t (test-read-eval-string "(dynanic-let)"))
+      (test-error "empty vars & body" #t (test-read-eval-string "(dynamic-let ())"))
+      (test-error "empty vars" #t (test-read-eval-string "(dynamic-let () #f)"))
+      (test-error "emtpy body" #t (test-read-eval-string "(dynamic-let ((foo 'hoo4)))"))
 
-        (test-eqv "empty vars, empty body" (dynamic-let ()) #f)
-        (assert "initial" 'hoo1 'hoo2 'hoo3)
+      (dynamic-let ((foo 'hoo4))
+                   (assert "first-var" 'hoo4 'hoo2 'hoo3))
+      (assert "restored-2" 'hoo1 'hoo2 'hoo3)
 
-        (test-eqv "empty vars" (dynamic-let () (assert "empty-vars" 'hoo1 'hoo2 'hoo3) 42) 42)
-        (assert "initial" 'hoo1 'hoo2 'hoo3)
+      (dynamic-let ((bar 'hoo5))
+                   (assert "second-var" 'hoo1 'hoo5 'hoo3))
+      (assert "restored-3" 'hoo1 'hoo2 'hoo3)
 
-        (test-eqv "emtpy body" (dynamic-let ((foo (begin (set! count (+ count 1)) 'hoo4)))) #f)
-        (test-eqv "expression invoked" count 1)
-        (assert "initial" 'hoo1 'hoo2 'hoo3)
+      (dynamic-let ((foo 'hoo4)
+                    (bar 'hoo5))
+                   (assert "first-two-vars" 'hoo4 'hoo5 'hoo3))
+      (assert "restored-4" 'hoo1 'hoo2 'hoo3)
 
-        (dynamic-let ((foo 'hoo4))
-                     (assert "first-var" 'hoo4 'hoo2 'hoo3))
-        (assert "restored-2" 'hoo1 'hoo2 'hoo3)
-
-        (dynamic-let ((bar 'hoo5))
-                     (assert "second-var" 'hoo1 'hoo5 'hoo3))
-        (assert "restored-3" 'hoo1 'hoo2 'hoo3)
-
-        (dynamic-let ((foo 'hoo4)
-                      (bar 'hoo5))
-                     (assert "first-two-vars" 'hoo4 'hoo5 'hoo3))
-        (assert "restored-4" 'hoo1 'hoo2 'hoo3)
-
-        (dynamic-let ((foo 'hoo4)
-                      (bar 'hoo5)
-                      (baz 'hoo6))
-                     (assert "all-three-vars" 'hoo4 'hoo5 'hoo6))
-        (assert "restored-5" 'hoo1 'hoo2 'hoo3)))
+      (dynamic-let ((foo 'hoo4)
+                    (bar 'hoo5)
+                    (baz 'hoo6))
+                   (assert "all-three-vars" 'hoo4 'hoo5 'hoo6))
+      (assert "restored-5" 'hoo1 'hoo2 'hoo3))
 
     (lambda ()
       (test-end)))
