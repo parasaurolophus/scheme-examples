@@ -6,8 +6,9 @@
 ;; Usage examples for dynamic-let
 
 ;; Define some global variables
-(define foo 'baz)
-(define bar 'waka)
+(define foo 'hoo1)
+(define bar 'hoo2)
+(define baz 'hoo3)
 
 ;; Define a procedure that displays the current values bound to the
 ;; global variables
@@ -17,63 +18,67 @@
   (display foo)
   (display "\t")
   (display bar)
+  (display "\t")
+  (display baz)
   (newline))
 
 ;; Invoke p at top level
 ;;
 ;; Outputs:
 ;;
-;;     top baz waka
-(p "top")
+;;     top 1   hoo1    hoo2    hoo3
+(p "top 1")
 
 ;; Invoke p with lexically scoped variables whose names happen to
 ;; match the global ones
 ;;
 ;; Outputs:
 ;;
-;;     let baz waka
-(let ((foo 'hoo1)
-      (bar 'hoo2))
+;;     let     hoo1    hoo2    hoo3
+(let ((foo 'hoo4)
+      (bar 'hoo5))
   (p "let"))
 
 ;; Invoke p with global variables' values controlled by dynamic-let
 ;;
 ;; Outputs:
 ;;
-;;     one hoo1 hoo2
-;;     two hoo3 hoo4
+;;     one     hoo4    hoo5    hoo6
+;;     two     hoo7    hoo8    hoo9
 (define resume
   (call-with-current-continuation
    (lambda (return)
-     (dynamic-let ((foo 'hoo1)
-                   (bar 'hoo2))
-                  (p "one")
-                  (set! foo 'hoo3)
-                  (set! bar 'hoo4)
-                  (p "two")
-                  (call-with-current-continuation
-                   (lambda (c)
-                     (return c)))
-                  (p "three")))))
+     (dynamic-let
+      ((foo 'hoo4)
+       (bar 'hoo5)
+       (baz 'hoo6))
+      (p "one")
+      (set! foo 'hoo7)
+      (set! bar 'hoo8)
+      (set! baz 'hoo9)
+      (p "two")
+      (call-with-current-continuation
+       (lambda (c)
+         (return c)))
+      (p "three")))))
 
 ;; Invoke p again at top level
 ;;
 ;; Outputs:
 ;;
-;;     top baz waka
-(p "top")
+;;     top 2   hoo1    hoo2    hoo3
+(p "top 2")
 
-;; Invoke the continuation returned by the invocation
+;; Resume the previously exited invocation of dynamic-let
 ;;
 ;; Outputs:
 ;;
-;;     three hoo3 hoo4
-(if (procedure? resume)
-    (resume #f))
+;;     three   hoo7    hoo8    hoo9
+(cond ((procedure? resume) (resume #f)))
 
-;; Invoke p third time at top level
+;; Invoke p a third time at top level
 ;;
 ;; Outputs:
 ;;
-;;     tpp baz waka
-(p "top")
+;;     top 3   hoo1    hoo2    hoo3
+(p "top 3")

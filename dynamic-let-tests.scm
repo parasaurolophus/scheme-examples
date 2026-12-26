@@ -14,23 +14,23 @@
 
   (test-eqv
    (string->symbol (string-append name "-foo"))
-   foo
-   expected1)
+   expected1
+   foo)
 
   (test-eqv
    (string->symbol (string-append name "-bar"))
-   bar
-   expected2)
+   expected2
+   bar)
 
   (test-eqv
    (string->symbol (string-append name "-baz"))
-   baz
-   expected3))
+   expected3
+   baz))
 
 (dynamic-wind
 
     (lambda ()
-      (test-begin "dynamic-let-tests" 34))
+      (test-begin "dynamic-let-tests" 46))
 
     (lambda ()
 
@@ -48,22 +48,43 @@
 
       (dynamic-let ((foo 'hoo4))
                    (assert "first-var" 'hoo4 'hoo2 'hoo3))
+
       (assert "restored-2" 'hoo1 'hoo2 'hoo3)
 
-      (dynamic-let ((bar 'hoo5))
-                   (assert "second-var" 'hoo1 'hoo5 'hoo3))
+      (dynamic-let
+       ((bar 'hoo5))
+       (assert "second-var" 'hoo1 'hoo5 'hoo3))
+
       (assert "restored-3" 'hoo1 'hoo2 'hoo3)
 
-      (dynamic-let ((foo 'hoo4)
-                    (bar 'hoo5))
-                   (assert "first-two-vars" 'hoo4 'hoo5 'hoo3))
+      (dynamic-let
+       ((foo 'hoo4)
+        (bar 'hoo5))
+       (assert "first-two-vars" 'hoo4 'hoo5 'hoo3))
+
       (assert "restored-4" 'hoo1 'hoo2 'hoo3)
 
-      (dynamic-let ((foo 'hoo4)
-                    (bar 'hoo5)
-                    (baz 'hoo6))
-                   (assert "all-three-vars" 'hoo4 'hoo5 'hoo6))
-      (assert "restored-5" 'hoo1 'hoo2 'hoo3))
+      (let ((resume
+             (call-with-current-continuation
+              (lambda (return)
+                (dynamic-let
+                 ((foo 'hoo4)
+                  (bar 'hoo5)
+                  (baz 'hoo6))
+                 (assert "all-three-vars" 'hoo4 'hoo5 'hoo6)
+                 (set! foo 'hoo7)
+                 (set! bar 'hoo8)
+                 (set! baz 'hoo9)
+                 (assert "updated" 'hoo7 'hoo8 'hoo9)
+                 (call-with-current-continuation
+                  (lambda (c) (return c)))
+                 (assert "resumed" 'hoo7 'hoo8 'hoo9))))))
+
+        (assert "restored-5" 'hoo1 'hoo2 'hoo3)
+
+        (cond ((procedure? resume) (resume #f))))
+
+      (assert "restored-6" 'hoo1 'hoo2 'hoo3))
 
     (lambda ()
       (test-end)))
