@@ -30,7 +30,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "dynamic-let-tests" 46))
+      (test-begin "dynamic-let-tests"))
 
     (lambda ()
 

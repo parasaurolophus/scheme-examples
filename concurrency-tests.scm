@@ -9,7 +9,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "concurrency-tests" 17))
+      (test-begin "concurrency-tests"))
 
     (lambda ()
 

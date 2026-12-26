@@ -9,7 +9,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "cps-tests" 6))
+      (test-begin "cps-tests"))
 
     (lambda ()
 

@@ -9,7 +9,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "tail-recursion-tests" 15))
+      (test-begin "tail-recursion-tests"))
 
     (lambda ()
 
