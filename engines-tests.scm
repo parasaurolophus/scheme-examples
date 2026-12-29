@@ -23,7 +23,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "engines-tests"))
+      (test-begin "engines-tests" 4))
 
     (lambda ()
       (test-eqv

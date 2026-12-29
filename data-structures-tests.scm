@@ -9,7 +9,7 @@
 (dynamic-wind
 
     (lambda ()
-      (test-begin "data-structures-tests"))
+      (test-begin "data-structures-tests" 10))
 
     (lambda ()
 
