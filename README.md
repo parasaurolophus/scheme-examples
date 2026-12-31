@@ -29,11 +29,12 @@ be to:
 
 ## Data Structures
 
-Efficient, dynamic data structures implemented entirely using `cons` cells.
+Efficient, dynamic data structures implemented entirely using `cons`
+cells.
 
-- [data-structures.scm](./data-structures.scm)
-- [data-structures-examples.scm](./data-structures-examples.scm)
-- [data-structures-tests.scm](./data-structures-tests.scm)
+- [data-structures.scm](./r5rs/data-structures.scm)
+- [data-structures-examples.scm](./r5rs/data-structures-examples.scm)
+- [data-structures-tests.scm](./r5rs/data-structures-tests.scm)
 
 ### FIFO Queue
 
@@ -85,9 +86,9 @@ and returns `#f`.
 
 Implementation of classic recursive algorithms using tail-calls.
 
-- [tail-recursion.scm](./tail-recursion.scm)
-- [tail-recursion-examples.scm](./tail-recursion-examples.scm)
-- [tail-recursion-tests.scm](./tail-recursion-tests.scm)
+- [tail-recursion.scm](./r5rs/tail-recursion.scm)
+- [tail-recursion-examples.scm](./r5rs/tail-recursion-examples.scm)
+- [tail-recursion-tests.scm](./r5rs/tail-recursion-tests.scm)
 
 ### Tail-Recursive Factorial Function
 
@@ -126,9 +127,9 @@ $$
 
 ## Dynamic Binding
 
-- [dynamic-let.scm](./dynamic-let.scm)
-- [dynamic-let-examples.scm](./dynamic-let-examples.scm)
-- [dynamic-let-tests.scm](./dynamic-let-tests.scm)
+- [dynamic-let.scm](./r5rs/dynamic-let.scm)
+- [dynamic-let-examples.scm](./r5rs/dynamic-let-examples.scm)
+- [dynamic-let-tests.scm](./r5rs/dynamic-let-tests.scm)
 
 The earliest versions of Lisp bound all variables in a single, global
 environment. This gave Lisp semantics similar to Church's original
@@ -147,7 +148,7 @@ a massively breaking change to Lisp semantics, most Lisp dialects
 (though famously _not_ Scheme, at least in its purest RⁿRS forms)
 provide alternative `let`-like forms for dynamically changing the
 value of variables without creating new bindings. The macro defined in
-[dynamic-let.scm](./dynamic-let.scm) provides a R⁵RS-compatible
+[dynamic-let.scm](./r5rs/dynamic-let.scm) provides a R⁵RS-compatible
 implmentation of such a `let`-like form.
 
 For example, given:
@@ -258,27 +259,27 @@ semantic distinction in types between lexical and dynamic bindings.
 
 ## Concurrency from Continuations
 
-Non-trivial, non-sequential flow-of-control constructs using first-class
-continuations.
+Non-trivial, non-sequential flow-of-control constructs using
+first-class continuations.
 
-- [concurrency.scm](./concurrency.scm)
-- [concurrency-examples.scm](./concurrency-examples.scm)
-- [concurrency-tests.scm](./concurrency-tests.scm)
+- [concurrency.scm](./r5rs/concurrency.scm)
+- [concurrency-examples.scm](./r5rs/concurrency-examples.scm)
+- [concurrency-tests.scm](./r5rs/concurrency-tests.scm)
 
 ### Dybvig & Hieb, 1988
 
 For posterity, D&H's classic implemetation of Haynes & Friedman's
 _engine_ construct using Scheme's first-class continuations.
 
-- [engines.scm](./engines.scm)
-- [engines-example.scm](./engines-example.scm)
-- [engines-test.scm](./engines-test.scm)
+- [engines.scm](./r5rs/engines.scm)
+- [engines-example.scm](./r5rs/engines-example.scm)
+- [engines-test.scm](./r5rs/engines-test.scm)
 
 ## Continuation Passing Style
 
-- [cps.scm](./cps.scm)
-- [cps-examples.scm](./cps-examples.scm)
-- [cps-testss.scm](./cps-tests.scm)
+- [cps.scm](./r5rs/cps.scm)
+- [cps-examples.scm](./r5rs/cps-examples.scm)
+- [cps-testss.scm](./r5rs/cps-tests.scm)
 
 _Note that the phrase "Continuation Passing Style" (CPS) refers to a
 coding style that is not directly related to Scheme's first-class
