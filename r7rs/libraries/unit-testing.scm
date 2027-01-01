@@ -11,7 +11,8 @@
 
 (define-library unit-testing
 
-  (export expected
+  (export ->string
+          expected
           false?
           format-test-results
           format-test-suite
