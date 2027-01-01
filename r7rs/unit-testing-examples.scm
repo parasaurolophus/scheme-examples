@@ -1,6 +1,6 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-(load "libraries/unit-testing/unit-testing.scm")
+(load "libraries/unit-testing.scm")
 
 (import (scheme base) unit-testing)
 

@@ -34,7 +34,7 @@
     ;; Data structure representing the outcome of having performed a
     ;; test-case (q.v.)
     ;;
-    (define-record-type <test-result>
+    (define-record-type test-result
       (make-test-result label value diagnostic outcome)
       test-result?
       (label test-result-label)
@@ -42,7 +42,8 @@
       (diagnostic test-result-diagnostic)
       (outcome test-result-outcome))
 
-    ;; Dynamic-variables used during the execution of a test-suite.
+    ;; Dynamic variables used during the execution of a test-suite.
+    ;;
     (define exceptions-raised (make-parameter 0))
     (define failed-tests (make-parameter 0))
     (define successful-tests (make-parameter 0))
@@ -50,12 +51,14 @@
     (define tail (make-parameter '()))
 
     ;; Convert the given sequence of arguments to a single string
+    ;;
     (define (->string .  args)
       (let ((port (open-output-string)))
         (for-each (lambda (arg) (display arg port)) args)
         (get-output-string port)))
 
     ;; Append the given test case results to the output
+    ;;
     (define (append-results results)
       (cond ((pair? (tail))
              (set-cdr! (tail) (cons results '()))
@@ -68,10 +71,10 @@
     ;; test-case (q.v.)
     ;;
     ;; The returned procedure, itself, returns two values. The first
-    ;; value is #t if the given comparator returns non-false when passed
-    ;; the value returned by the test-case and the given expected value
-    ;; (in that order) or #f otherwise . The second value is a diagnostic
-    ;; string describing the first value.
+    ;; value is #t if the given comparator returns non-false when
+    ;; passed the value returned by the test-case and the given
+    ;; expected value (in that order) or #f otherwise . The second
+    ;; value is a diagnostic string describing the first value.
     ;;
     (define (expected comparator expected)
       (lambda (value)
@@ -83,12 +86,12 @@
                 (display " expected" port)
                 (values #f (get-output-string port)))))))
 
-    ;; A procdure that can be used as a success? predicate for test-case
-    ;; (q.v.)
+    ;; A procdure that can be used as a success? predicate for
+    ;; test-case (q.v.)
     ;;
-    ;; This returns two values. The first return value is #t if the given
-    ;; values is #f or #f otherwise. The second value is a diagnostic
-    ;; string describing the first value.
+    ;; This returns two values. The first return value is #t if the
+    ;; given values is #f or #f otherwise. The second value is a
+    ;; diagnostic string describing the first value.
     ;;
     (define (false? value)
       (if value
@@ -121,6 +124,7 @@
 
     ;; Invoke the body forms wrapped in a test-suite (q.v.) and
     ;; display the formatted results
+    ;;
     (define-syntax format-test-suite
       (syntax-rules ()
         ((_ title body ...)
@@ -167,6 +171,7 @@
     ;; Convert the given list of lists of strings to a single string
     ;; containing a markdown table aligned using the given vector of
     ;; column widths
+    ;;
     (define (markdown-table cells widths)
       (let ((port (open-output-string)))
         (let next-row ((rows cells)
@@ -190,6 +195,7 @@
 
     ;; Return a vector of the columns widths to use for the given list
     ;; of lists of strings
+    ;;
     (define (max-widths cells)
       (let ((widths (make-vector (length (car cells)) 0)))
         (for-each
@@ -205,19 +211,20 @@
 
     ;; Return the given string with enough of the specified character
     ;; appended such that it is at least the specified length
+    ;;
     (define (pad str min-len ch)
       (let ((len (string-length str)))
         (if (< len min-len)
             (string-append str (make-string (- min-len len) ch))
             str)))
 
-    ;; Apply the given procedure to the given arguments in the context of
-    ;; an individual test case
+    ;; Apply the given procedure to the given arguments in the context
+    ;; of an individual test case
     ;;
     ;; label    - Displayed before evaluating the test case
     ;;
-    ;; success? - Predicate applied to the result of evaluating the test
-    ;;            case
+    ;; success? - Predicate applied to the result of evaluating the
+    ;;            test case
     ;;
     ;; procedure - The procedure under test
     ;;
@@ -225,16 +232,16 @@
     ;;
     ;; The test case will be evaluated with an exception handler such
     ;; that an exception that is thrown when evaluating the test case
-    ;; will be passed to the success? predicate as if it were the result
-    ;; of applying the given procedure to the given arguments. This
-    ;; allows testing for expected exceptions but must be accounted for
-    ;; when implementing success? predicates.
+    ;; will be passed to the success? predicate as if it were the
+    ;; result of applying the given procedure to the given
+    ;; arguments. This allows testing for expected exceptions but must
+    ;; be accounted for when implementing success? predicates.
     ;;
     ;; As a side-effect, (succesful-tests) will be incremented if
     ;; success? returns non-#f, (failed-tests) will be incremented if
-    ;; success? returns #f, and (exceptions-raised) will be incremented
-    ;; if an exception is thrown without regard to the value returned by
-    ;; success?
+    ;; success? returns #f, and (exceptions-raised) will be
+    ;; incremented if an exception is thrown without regard to the
+    ;; value returned by success?
     ;;
     (define (test-case label success? procedure . arguments)
       (let ((result (call/cc
@@ -273,12 +280,12 @@
         (thunk)
         (test-results)))
 
-    ;; A procdure that can be used as a success? predicate for test-case
-    ;; (q.v.)
+    ;; A procdure that can be used as a success? predicate for
+    ;; test-case (q.v.)
     ;;
-    ;; This returns two values. The first return value is #f if the given
-    ;; value is #f or #t otherwise. The second value is a diagnostic
-    ;; string describing the first return value.
+    ;; This returns two values. The first return value is #f if the
+    ;; given value is #f or #t otherwise. The second value is a
+    ;; diagnostic string describing the first return value.
     ;;
     (define (true? value)
       (if value
