@@ -12,11 +12,11 @@ Scheme coding examples
 > _Representing Control in the Presence of First-Class Continuations_,
 > Dybvig & Hieb, 1990
 
-**Note:** these examples were created and tested using [CHICKEN 6],
-meaning that they are basically R⁵RS with a dash of R⁷RS semantics
-under the covers. They may need a little tweaking to run in other
-Scheme dialects. E.g. the easiest way to run these in [Racket] would
-be to:
+**Note:** these examples were all created and tested using [CHICKEN
+6]. The examples in the [r5rs](./r5rs/) subdirectory are basically
+R⁵RS with a dash of R⁷RS semantics under the covers. They may need a
+little tweaking to run in other Scheme dialects. E.g. the easiest way
+to run these in [Racket] would be to:
 
 1. Add a `#lang r5rs` line at the top of each file.
 2. Replace the various `import` forms with corresponding `#%require`
@@ -27,6 +27,13 @@ be to:
         ;; (import srfi-64)    <- replace this
         (#%require srfi/64) ;; <- with this
 
+The examples in the [r7rs](./r7rs/) rely on R⁷RS features such as
+`define-library` and may need more extensive changes to work correctly
+in other Scheme dialects. Some of them are actually just
+re-implementations of the same logic as in the [r5rs](./r5rs/)
+subdirectory, so you can use them as examples of the kind of
+adjustments that may be required across versions of Scheme.
+
 ## Data Structures
 
 Efficient, dynamic data structures implemented entirely using `cons`
@@ -35,6 +42,12 @@ cells.
 - [data-structures.scm](./r5rs/data-structures.scm)
 - [data-structures-examples.scm](./r5rs/data-structures-examples.scm)
 - [data-structures-tests.scm](./r5rs/data-structures-tests.scm)
+
+or
+
+- [data-structures.scm](./r7rs/data-structures.scm)
+- [data-structures-examples.scm](./r7rs/data-structures-examples.scm)
+- [data-structures-tests.scm](./r7rs/data-structures-tests.scm)
 
 ### FIFO Queue
 
@@ -130,6 +143,12 @@ $$
 - [dynamic-let.scm](./r5rs/dynamic-let.scm)
 - [dynamic-let-examples.scm](./r5rs/dynamic-let-examples.scm)
 - [dynamic-let-tests.scm](./r5rs/dynamic-let-tests.scm)
+
+or
+
+- [dynamic-let.scm](./r7rs/dynamic-let.scm)
+- [dynamic-let-examples.scm](./r7rs/dynamic-let-examples.scm)
+- [dynamic-let-tests.scm](./r7rs/dynamic-let-tests.scm)
 
 The earliest versions of Lisp bound all variables in a single, global
 environment. This gave Lisp semantics similar to Church's original
@@ -265,6 +284,18 @@ first-class continuations.
 - [concurrency.scm](./r5rs/concurrency.scm)
 - [concurrency-examples.scm](./r5rs/concurrency-examples.scm)
 - [concurrency-tests.scm](./r5rs/concurrency-tests.scm)
+
+or
+
+- [concurrency.scm](./r7rs/concurrency.scm)
+- [concurrency-examples.scm](./r7rs/concurrency-examples.scm)
+- [concurrency-tests.scm](./r7rs/concurrency-tests.scm)
+
+This _concurrency_ library provides an extemely simple yet
+surprisingly practical co-operative multi-tasking system for dialects
+of Scheme lacking direct support for parallel execution. But the real
+point is to demonstrate uses of `call-with-current-continuation` that
+go beyond the usual "early return" and similarly trivial use cases.
 
 ### Dybvig & Hieb, 1988
 

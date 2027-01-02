@@ -1,6 +1,5 @@
 ;; Copyright (c) 2026 Kirk Rader
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; A simple unit testing framework for R7RS Scheme.
 ;;
 ;; Unlike SRFI 64, this framework does not write any files, nor does
@@ -81,7 +80,7 @@
       (lambda (value)
         (let ((outcome (comparator value expected)))
           (if outcome
-              (values #t "success")
+              (values #t "actual and expected values matched")
               (let ((port (open-output-string)))
                 (display expected port)
                 (display " expected" port)
@@ -97,18 +96,18 @@
     (define (false? value)
       (if value
           (values #f "expected #f")
-          (values #t "success")))
+          (values #t "value was #f")))
 
     ;; Format the test-results list as a markdown table
     ;;
     (define (format-test-results test-results)
       (let ((cells (map
-                     (lambda (test-result)
-                       (list (->string " " (test-result-label test-result) " ")
-                             (->string " " (test-result-value test-result) " ")
-                             (->string " " (test-result-diagnostic test-result) " ")
-                             (if (test-result-outcome test-result) " passed " " failed ")))
-                     test-results)))
+                    (lambda (test-result)
+                      (list (->string " " (test-result-label test-result) " ")
+                            (->string " " (test-result-value test-result) " ")
+                            (->string " " (test-result-diagnostic test-result) " ")
+                            (if (test-result-outcome test-result) " passed " " failed ")))
+                    test-results)))
         (set! cells
               (cons
                (list " test "
@@ -222,10 +221,10 @@
     ;; Apply the given procedure to the given arguments in the context
     ;; of an individual test case
     ;;
-    ;; label    - Displayed before evaluating the test case
+    ;; label     - Displayed before evaluating the test case
     ;;
-    ;; success? - Predicate applied to the result of evaluating the
-    ;;            test case
+    ;; success?  - Predicate applied to the result of evaluating the
+    ;;             test case
     ;;
     ;; procedure - The procedure under test
     ;;
@@ -290,5 +289,5 @@
     ;;
     (define (true? value)
       (if value
-          (values #t "success")
-          (values #f "expected a value other than #f")))))
+          (values #t "value was not #f")
+          (values #f "value was #f")))))
